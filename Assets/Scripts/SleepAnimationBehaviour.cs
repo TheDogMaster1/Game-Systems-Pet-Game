@@ -20,6 +20,10 @@ public class SleepAnimationBehaviour : StateMachineBehaviour
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         OnSleep?.Invoke(true);
+        if(petVariable.name == "Sleep")
+        {
+            petVariable.changePerSecond -= 5;
+        }
         petVariable.changePerSecond *= -1;
     }
 
@@ -34,6 +38,10 @@ public class SleepAnimationBehaviour : StateMachineBehaviour
     {
         OnSleep?.Invoke(false);
         petVariable.changePerSecond *= -1;
+        if (petVariable.name == "Sleep")
+        {
+            petVariable.changePerSecond += 5;
+        }
     }
 
     // OnStateMove is called right after Animator.OnAnimatorMove()
